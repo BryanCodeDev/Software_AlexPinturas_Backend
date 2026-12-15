@@ -1,6 +1,7 @@
 import { query, queryOne, transaction } from '../config/database.js'
 import { validationResult } from 'express-validator'
 import { generateOrderNumber } from '../utils/helpers.js'
+import { sendEmail, orderConfirmationHtml } from '../utils/email.js'
 
 const ORDER_STATUSES = ['pending', 'paid', 'preparing', 'shipped', 'delivered', 'cancelled', 'refunded']
 
@@ -200,6 +201,23 @@ export async function createOrder(req, res) {
     })
 
     const order = await getOrderById(result.orderId, userId)
+
+    // Enviar email de confirmación de pedido al cliente
+    if (order.customer_email) {
+      const itemsWithImages = order.items?.map((item) => ({
+        ...item,
+        main_image: item.main_image || null,
+      })) || []
+      await sendEmail({
+        to: order.customer_email,
+        subject: `Confirmación de pedido #${order.order_number} - ALEX Pinturas`,
+        html: orderConfirmationHtml(order, itemsWithImages),
+        text: `Hola ${order.customer_name}, hemos recibido tu pedido #${order.order_number} por un total de $${order.total}. Te avisaremos cuando el pago se confirme.`,
+      }).catch((err) => {
+        console.error(`Error enviando email de confirmación para pedido ${order.id}:`, err.message)
+      })
+    }
+
     res.status(201).json({ order })
   } catch (error) {
     console.error('Create order error:', error)

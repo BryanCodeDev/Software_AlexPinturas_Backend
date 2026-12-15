@@ -415,3 +415,17 @@ INSERT INTO `shipping_zones` (`city`, `cost`) VALUES
   ('Mosquera', 0),
   ('Madrid', 5000),
   ('Funza', 5000);
+
+-- ============================================================
+-- CONTACT MESSAGES (formulario de contacto)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `contact_messages` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(150) NOT NULL,
+  `phone` VARCHAR(30),
+  `subject` VARCHAR(200) NOT NULL,
+  `message` TEXT NOT NULL,
+  `is_read` BOOLEAN DEFAULT FALSE,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

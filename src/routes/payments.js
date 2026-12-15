@@ -13,5 +13,6 @@ router.post(
 )
 router.post('/webhook', paymentController.webhook)
 router.get('/status/:id', authenticate, paymentController.getPaymentStatus)
+router.get('/search', authenticate, paymentController.searchPayments)
 
 export default router

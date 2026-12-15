@@ -18,6 +18,7 @@ import shippingRoutes from './routes/shipping.js'
 import invoiceRoutes from './routes/invoices.js'
 import stockRoutes from './routes/stock.js'
 import posRoutes from './routes/pos.js'
+import contactRoutes from './routes/contact.js'
 import { errorHandler } from './middleware/errorHandler.js'
 import { notFound } from './middleware/notFound.js'
 
@@ -74,6 +75,7 @@ app.use('/api/shipping-zones', shippingRoutes)
 app.use('/api/admin/invoices', invoiceRoutes)
 app.use('/api/admin/stock', stockRoutes)
 app.use('/api/pos', posRoutes)
+app.use('/api/contact', contactRoutes)
 
 app.use(notFound)
 app.use(errorHandler)

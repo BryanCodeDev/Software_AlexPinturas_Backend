@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import app from './app.js'
 import { connectDB, ensureDatabase } from './config/database.js'
+import { runMigrations } from './utils/migrate.js'
 
 const PORT = process.env.PORT || 3001
 
@@ -8,6 +9,9 @@ async function start() {
   try {
     await ensureDatabase()
     await connectDB()
+    console.log('🔄 Ejecutando migraciones automáticas...')
+    await runMigrations()
+    console.log('✅ Migraciones aplicadas.')
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`)
       console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`)
