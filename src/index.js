@@ -9,12 +9,16 @@ async function start() {
   try {
     await ensureDatabase()
     await connectDB()
-    console.log('🔄 Ejecutando migraciones automáticas...')
-    await runMigrations()
-    console.log('✅ Migraciones aplicadas.')
-    console.log('🌱 Ejecutando seed de datos iniciales...')
-    await runSeed()
-    console.log('✅ Seed aplicado.')
+
+    if (process.env.NODE_ENV === 'production') {
+      console.log('🔄 Ejecutando migraciones automáticas (producción)...')
+      await runMigrations()
+      console.log('✅ Migraciones aplicadas.')
+      console.log('🌱 Ejecutando seed de datos iniciales...')
+      await runSeed()
+      console.log('✅ Seed aplicado.')
+    }
+
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`)
       console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`)
