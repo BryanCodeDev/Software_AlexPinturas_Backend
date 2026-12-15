@@ -184,7 +184,7 @@ INSERT INTO `settings` (`key`, `value`, `description`) VALUES
   ('site_name', '"ALEX Pinturas & Asociados S.A.S."', 'Nombre del sitio'),
   ('site_url', '"https://alexpinturas.com"', 'URL del sitio'),
   ('whatsapp_number', '"573058136741"', 'Número de WhatsApp para pedidos'),
-  ('store_phone', '+57 305 8136741', 'Teléfono y WhatsApp de la tienda'),
+  ('store_phone', '"\+57 305 8136741"', 'Teléfono y WhatsApp de la tienda'),
   ('store_address', '"Calle 77 # 16A – 38, Facatativá, Cundinamarca"', 'Dirección de la tienda física'),
   ('store_hours', '"Lunes a sábado, atención por WhatsApp 24/7"', 'Horario de atención (ajusta al real)'),
   ('free_shipping_threshold', '100000', 'Monto mínimo para envío gratis'),
