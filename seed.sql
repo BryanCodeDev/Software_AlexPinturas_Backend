@@ -48,8 +48,8 @@ INSERT IGNORE INTO `roles` (`id`, `name`, `description`, `permissions`) VALUES
 -- 3. USUARIOS (staff + clientes demo)
 -- ------------------------------------------------------------
 INSERT IGNORE INTO `users` (`first_name`, `last_name`, `email`, `password_hash`, `role_id`, `phone`, `address`, `city`, `province`, `is_active`, `email_verified`, `last_login`) VALUES
-('ALEX', 'Pinturas', 'admin@alexpinturas.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 1, '3001027616', 'Calle 77 # 16A – 38', 'Facatativá', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 1 DAY),
-('Cajero', 'Pinturas', 'cajero@alexpinturas.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 4, '3001027616', 'Calle 77 # 16A – 38', 'Facatativá', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 2 HOUR),
+('ALEX', 'Pinturas', 'admin@alexpinturas.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 1, '3058136741', 'Calle 77 # 16A – 38', 'Facatativá', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 1 DAY),
+('Cajero', 'Pinturas', 'cajero@alexpinturas.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 4, '3058136741', 'Calle 77 # 16A – 38', 'Facatativá', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 2 HOUR),
 ('Admin', 'Prueba', 'admin@example.com', '$2a$12$YNNnDcaGRLrI.T6eodhEsegZI3Yo25cETiI1cUTc87kUTcox0eXBW', 1, '3000000000', NULL, 'Bogotá', 'Bogotá D.C.', TRUE, TRUE, NULL),
 ('Carlos', 'Ramírez', 'carlos.ramirez@example.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 2, '3105550101', 'Carrera 5 # 12-30', 'Facatativá', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 3 DAY),
 ('Laura', 'Gómez', 'laura.gomez@example.com', '$2a$12$V1fB6UjokcZZoVYABU9zJ.JM3lxw.ASnaS8RU0Z5c5lMGA6oDYWFC', 2, '3115550102', 'Calle 8 # 4-21', 'Mosquera', 'Cundinamarca', TRUE, TRUE, NOW() - INTERVAL 5 DAY),
@@ -183,9 +183,8 @@ SELECT v.city, v.cost, TRUE FROM (SELECT 'Facatativá' AS city, 0 AS cost
 INSERT INTO `settings` (`key`, `value`, `description`) VALUES
   ('site_name', '"ALEX Pinturas & Asociados S.A.S."', 'Nombre del sitio'),
   ('site_url', '"https://alexpinturas.com"', 'URL del sitio'),
-  ('whatsapp_number', '"573001027616"', 'Número de WhatsApp para pedidos'),
-  ('store_phone', '"(601) 755 9202"', 'Teléfono fijo de la tienda'),
-  ('store_phone_secondary', '"(601) 373 7118"', 'Teléfono fijo alterno'),
+  ('whatsapp_number', '"573058136741"', 'Número de WhatsApp para pedidos'),
+  ('store_phone', '+57 305 8136741', 'Teléfono y WhatsApp de la tienda'),
   ('store_address', '"Calle 77 # 16A – 38, Facatativá, Cundinamarca"', 'Dirección de la tienda física'),
   ('store_hours', '"Lunes a sábado, atención por WhatsApp 24/7"', 'Horario de atención (ajusta al real)'),
   ('free_shipping_threshold', '100000', 'Monto mínimo para envío gratis'),

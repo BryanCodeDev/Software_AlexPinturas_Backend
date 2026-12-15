@@ -420,7 +420,7 @@ ON DUPLICATE KEY UPDATE description = VALUES(description), is_active = TRUE;`,
   `INSERT IGNORE INTO settings (\`key\`, value, description) VALUES
   ('site_name', '"ALEX Pinturas & Asociados S.A.S."', 'Nombre del sitio'),
   ('site_url', '"https://alexpinturas.com"', 'URL del sitio'),
-  ('whatsapp_number', '"573001027616"', 'Número de WhatsApp para pedidos'),
+  ('whatsapp_number', '"573058136741"', 'Número de WhatsApp para pedidos'),
   ('free_shipping_threshold', '100000', 'Monto mínimo para envío gratis'),
   ('default_currency', '"COP"', 'Moneda por defecto'),
   ('site_currency', '"COP"', 'Moneda del sitio (alias de default_currency)'),
