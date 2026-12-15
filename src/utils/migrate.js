@@ -392,36 +392,35 @@ const migrations = [
   (3, 'guest', 'Usuario invitado', '{"cart": ["read", "create", "update", "delete"]}'),
   (4, 'cashier', 'Cajero de punto de venta', '{"pos": ["read", "create"], "cash_registers": ["read", "create", "update"]}');`,
 
-  // ---- Marcas (se resuelven por slug, no por id) ----
+  // ---- Marcas de pinturas y ferretería (se resuelven por slug, no por id) ----
+  // Son ejemplos: ajusta a las marcas que realmente distribuye ALEX.
   `INSERT INTO brands (name, slug, description, is_active) VALUES
-  ('Intel', 'intel', 'Procesadores y componentes Intel', TRUE),
-  ('AMD', 'amd', 'Procesadores y gráficos AMD', TRUE),
-  ('NVIDIA', 'nvidia', 'Tarjetas gráficas y tecnologías NVIDIA', TRUE),
-  ('Genérico', 'generico', 'Accesorios y componentes sin marca específica', TRUE),
-  ('ASUS', 'asus', 'Tarjetas madre, gráficas, portátiles y monitores ASUS', TRUE),
-  ('MSI', 'msi', 'Componentes y equipos gaming MSI', TRUE),
-  ('Cooler Master', 'cooler-master', 'Refrigeración, chasis y fuentes Cooler Master', TRUE),
-  ('Toshiba', 'toshiba', 'Almacenamiento Toshiba', TRUE),
-  ('LG', 'lg', 'Monitores y electrónica LG', TRUE),
-  ('Samsung', 'samsung', 'Monitores, memorias y almacenamiento Samsung', TRUE),
-  ('Acer', 'acer', 'Portátiles, equipos y monitores Acer', TRUE),
-  ('Epson', 'epson', 'Impresoras y consumibles Epson', TRUE),
-  ('HP', 'hp', 'Equipos e impresoras HP', TRUE),
-  ('Gigabyte', 'gigabyte', 'Tarjetas madre y gráficas Gigabyte', TRUE),
-  ('Wacom', 'wacom', 'Tabletas gráficas Wacom', TRUE),
-  ('Canon', 'canon', 'Impresoras y cámaras Canon', TRUE),
-  ('Kingston', 'kingston', 'Memorias y almacenamiento Kingston', TRUE)
+  ('Genérico', 'generico', 'Productos sin marca específica', TRUE),
+  ('Sherwin-Williams', 'sherwin-williams', 'Pinturas y recubrimientos', TRUE),
+  ('Pinturas Toco', 'pinturas-toco', 'Pinturas arquitectónicas', TRUE),
+  ('Dinsor', 'dinsor', 'Pinturas y recubrimientos', TRUE),
+  ('Bergstein', 'bergstein', 'Pinturas y esmaltes', TRUE),
+  ('Rust-Oleum', 'rust-oleum', 'Anticorrosivos y esmaltes', TRUE),
+  ('3M', '3m', 'Cintas, abrasivos y soluciones de preparación', TRUE),
+  ('Stanley', 'stanley', 'Herramientas manuales', TRUE),
+  ('Black+Decker', 'black-decker', 'Herramientas y accesorios', TRUE),
+  ('Bosch', 'bosch', 'Herramientas y accesorios', TRUE),
+  ('Makita', 'makita', 'Herramientas y accesorios', TRUE)
 ON DUPLICATE KEY UPDATE description = VALUES(description), is_active = TRUE;`,
 
+  // Zonas de envío (costos de ejemplo; ajústalos). city es UNIQUE.
   `INSERT IGNORE INTO shipping_zones (city, cost) VALUES
+  ('Facatativá', 0),
   ('Mosquera', 0),
   ('Madrid', 5000),
-  ('Funza', 5000);`,
+  ('Funza', 5000),
+  ('Bojacá', 8000),
+  ('Bogotá D.C.', 12000);`,
 
   `INSERT IGNORE INTO settings (\`key\`, value, description) VALUES
-  ('site_name', '"ALEX Pinturas &amp; Asociados S.A.S."', 'Nombre del sitio'),
+  ('site_name', '"ALEX Pinturas & Asociados S.A.S."', 'Nombre del sitio'),
   ('site_url', '"https://alexpinturas.com"', 'URL del sitio'),
-  ('whatsapp_number', '"573133245600"', 'Número de WhatsApp para pedidos'),
+  ('whatsapp_number', '"573001027616"', 'Número de WhatsApp para pedidos'),
   ('free_shipping_threshold', '100000', 'Monto mínimo para envío gratis'),
   ('default_currency', '"COP"', 'Moneda por defecto'),
   ('site_currency', '"COP"', 'Moneda del sitio (alias de default_currency)'),
@@ -429,19 +428,17 @@ ON DUPLICATE KEY UPDATE description = VALUES(description), is_active = TRUE;`,
   ('pos_enabled', 'true', 'Habilitar módulo de punto de venta (tienda física)'),
   ('maintenance_mode', 'false', 'Modo mantenimiento');`,
 
-  // ---- Catálogo de categorías de ALEX PINTURAS ----
-  // Fuente de verdad: las categorías reales de alexpinturas.com,
-  // agrupadas en PARTES / EQUIPOS / Accesorios (+ Últimas Unidades).
-  // Todo se resuelve por slug (los ids dependen del AUTO_INCREMENT de cada
-  // base) y es idempotente: se puede ejecutar en cada arranque.
-  //
-  // 1) Upsert de todas las categorías (también reactiva las que se hubieran
-  //    dado de baja antes, p. ej. "computadores" de la plantilla anterior).
+  // ---- Catálogo de categorías de ALEX PINTURAS & ASOCIADOS ----
+  // Todo se resuelve por slug y es idempotente (se ejecuta en cada arranque).
   `INSERT INTO categories (name, slug, description, is_active, sort_order) VALUES
-  ('PARTES', 'partes', 'Componentes internos y externos para armar, mejorar y mantener tu equipo', TRUE, 1),
-  ('EQUIPOS', 'equipos', 'Computadores completos y monitores', TRUE, 2),
-  ('Accesorios', 'accesorios', 'Periféricos y accesorios para tu equipo de cómputo', TRUE, 3),
-  ('Últimas Unidades', 'ultimas-unidades', 'Productos con pocas unidades disponibles', TRUE, 4)
+  ('Pinturas Arquitectónicas', 'pinturas-arquitectonicas', 'Vinilos, esmaltes, lacas y barnices para casas, apartamentos, locales y obras.', TRUE, 1),
+  ('Pintura Automotriz', 'pintura-automotriz', 'Esmaltes, barnices y complementos para pintura y reparación de carrocerías.', TRUE, 2),
+  ('Recubrimientos Industriales', 'recubrimientos-industriales', 'Anticorrosivos, epóxicos y poliuretanos para estructuras, maquinaria y pisos.', TRUE, 3),
+  ('Masillas y Fondos', 'masillas-fondos', 'Masillas, fondos y selladores para preparar la superficie antes de pintar.', TRUE, 4),
+  ('Brochas y Rodillos', 'brochas-rodillos', 'Brochas, rodillos y accesorios de aplicación para todo tipo de acabado.', TRUE, 5),
+  ('Solventes y Disolventes', 'solventes-disolventes', 'Thinner, aguarrás y disolventes para diluir, limpiar y preparar.', TRUE, 6),
+  ('Cintas y Abrasivos', 'cintas-abrasivos', 'Cintas de enmascarar, lijas y abrasivos para preparación y acabado.', TRUE, 7),
+  ('Herramientas y Ferretería', 'herramientas-ferreteria', 'Herramientas manuales y artículos de ferretería para el día a día.', TRUE, 8)
 ON DUPLICATE KEY UPDATE
   name = VALUES(name),
   description = VALUES(description),
@@ -450,45 +447,16 @@ ON DUPLICATE KEY UPDATE
   sort_order = VALUES(sort_order);`,
 
   `UPDATE categories SET parent_id = NULL
-WHERE deleted_at IS NULL AND slug IN ('partes', 'equipos', 'accesorios', 'ultimas-unidades');`,
+WHERE deleted_at IS NULL AND slug IN ('pinturas-arquitectonicas', 'pintura-automotriz', 'recubrimientos-industriales', 'masillas-fondos', 'brochas-rodillos', 'solventes-disolventes', 'cintas-abrasivos', 'herramientas-ferreteria');`,
 
-  // 3) Los productos de categorías antiguas se reasignan a su equivalente
-  //    actual para no dejarlos huérfanos (products.category_id es NOT NULL y
-  //    la API pública filtra por deleted_at IS NULL).
-  `UPDATE products p
-    JOIN categories oc ON oc.id = p.category_id
-    JOIN (
-      SELECT 'procesadores' AS old_slug, 'procesador' AS new_slug
-      UNION ALL SELECT 'refrigeraciones', 'refrigeracion-disipador'
-      UNION ALL SELECT 'discos-hdd-ssd', 'discos-duros'
-      UNION ALL SELECT 'memorias', 'memoria-ram'
-      UNION ALL SELECT 'fuentes', 'fuente'
-      UNION ALL SELECT 'portatiles', 'computadores'
-      UNION ALL SELECT 'pcs', 'computadores'
-      UNION ALL SELECT 'todo-en-uno', 'computadores'
-      UNION ALL SELECT 'televisores', 'equipos'
-      UNION ALL SELECT 'diademas', 'accesorios'
-      UNION ALL SELECT 'combo-teclado', 'combos'
-      UNION ALL SELECT 'audio', 'accesorios'
-      UNION ALL SELECT 'smartphones', 'accesorios'
-      UNION ALL SELECT 'gaming', 'accesorios'
-      UNION ALL SELECT 'smartwatch', 'accesorios'
-      UNION ALL SELECT 'cargadores', 'accesorios'
-      UNION ALL SELECT 'perifericos', 'accesorios'
-      UNION ALL SELECT 'gadgets', 'accesorios'
-    ) m ON m.old_slug = oc.slug
-    JOIN categories nc ON nc.slug = m.new_slug AND nc.deleted_at IS NULL
-    SET p.category_id = nc.id
-    WHERE p.deleted_at IS NULL;`,
-
-  // 4) Baja lógica de las categorías que ya no existen en el catálogo
-  //    (las de la versión anterior de SYM y las heredadas de la plantilla
-  //    "techstore"). "computadores" ya NO está aquí: ahora es una categoría real.
+  // Baja lógica de las categorías de plantillas anteriores (tecnología y relojes).
+  // Los productos que aún cuelguen de ellas dejan de verse en la tienda: muévelos
+  // a una categoría nueva desde el panel admin si quieres conservarlos.
   `UPDATE categories SET
     is_active = FALSE,
     deleted_at = CURRENT_TIMESTAMP
    WHERE deleted_at IS NULL
-     AND slug IN ('procesadores','refrigeraciones','discos-hdd-ssd','memorias','fuentes','portatiles','pcs','todo-en-uno','televisores','diademas','combo-teclado','audio','smartphones','gaming','smartwatch','cargadores','perifericos','gadgets');`,
+     AND slug IN ('procesadores','refrigeraciones','discos-hdd-ssd','memorias','fuentes','portatiles','pcs','todo-en-uno','televisores','diademas','combo-teclado','audio','smartphones','gaming','smartwatch','cargadores','perifericos','gadgets','partes','equipos','accesorios','ultimas-unidades','relojes-pulsera','relojes-deportivos','relojes-elegantes','relojes-ninos');`,
 ]
 
 function splitSqlStatements(sql) {
